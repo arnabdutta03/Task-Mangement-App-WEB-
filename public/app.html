@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Todo App</title>
+    <link rel="icon" type="image/x-icon" href="../icons/app-icon.png">
+    <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+    <div class="outer-toggle">
+        <div class="toggle-box" onclick="move()">
+            <div class="toggle off"></div>
+        </div>
+
+    </div>
+
+    <div class="box signup-mode">
+        <div class="signup">
+            <h1>Sign Up</h1>
+            <form onsubmit="handleSignUp(event)">
+                <div class="inp-box">
+                    <input type="text" id="username" placeholder="username" required maxlength="30" minlength="4">
+                    <input type="email" id="email" placeholder="email" required maxlength="50">
+                    <div class="password-box">
+                        <input type="password" autocomplete="on" id="password" placeholder="password" required
+                            maxlength="32">
+                        <img src="../icons/eye3.png" id="eye" onclick="togglePassword()" alt="password-show icon" width="20" height="20">
+                    </div>
+                    <button type="submit" id="up-bu">Submit</button>
+                </div>
+            </form>
+        </div>
+        <div class="signin">
+            <h1>Sign In</h1>
+            <form onsubmit="handleSignIn(event)">
+                <div class="inp-box">
+                    <input type="text" id="email2" placeholder="email" required>
+                     <div class="password-box">
+                        <input type="password" autocomplete="on" id="password2" placeholder="password" required
+                            maxlength="32">
+                        <img src="../icons/eye3.png" id="eye2" onclick="togglePassword()" alt="password-show icon" width="20" height="20">
+                    </div>
+                    <button type="submit" id="in-bu">Submit</button>
+                </div>
+            </form>
+        </div>
+        <div class="reply">
+            <p class="text"></p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+<script src="app.js"></script>

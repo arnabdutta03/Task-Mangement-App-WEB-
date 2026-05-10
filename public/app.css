@@ -1,0 +1,150 @@
+body {
+  background: #e0e7ff;
+  font-family: Arial, sans-serif;
+}
+
+.outer-toggle {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  flex-direction: column;
+}
+
+.toggle-box {
+  width: 5rem;
+  height: 2rem;
+  border: 2px solid #615296;
+  border-radius: 50px;
+  display: flex;
+  cursor: pointer;
+}
+
+.toggle {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50px;
+  background: #8667f2;
+  margin: 1px;
+  transition: transform 0.3s ease;
+}
+
+.toggle.off {
+  transform: translateX(0px);
+}
+
+.toggle.on {
+  transform: translateX(48px);
+}
+
+.signin {
+  display: none;
+}
+
+.box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  height: 726px;
+}
+
+.signup,
+.signin {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 400px;
+  text-align: center;
+  border-radius: 10px;
+  align-items: center;
+  font-size: 20px;
+  background: #ffffff;
+}
+
+.password-box {
+  position: relative;
+}
+
+.password-box img {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+#up-bu,
+#in-bu,
+#cm-bu {
+  font-size: large;
+  margin-top: 20px;
+  width: 150px;
+  padding: 10px 5px 10px;
+  border-radius: 10px;
+  border: none;
+  background: #704df0;
+  margin: 15px;
+  color: #fff;
+}
+
+#up-bu:hover,
+#in-bu:hover,
+#cm-bu:hover {
+  background: #8667f2;
+}
+
+.inp-box {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+#username,
+#email,
+#email2,
+#password,
+#password2 {
+  font-size: medium;
+  width: 250px;
+  text-align: center;
+  background: #f2f2f2;
+  border-radius: 10px;
+  padding: 10px 5px 10px;
+  border: none;
+}
+
+.reply {
+  width: max-content;
+  height: 40px;
+  margin-top: 30px;
+  border-radius: 10px;
+  color: #fff;
+  display: none;
+}
+
+.reply.on {
+  display: flex;
+}
+
+.text {
+  font-weight: 600;
+  font-size: large;
+  padding: 0px;
+  margin: 10px;
+}
+
+.todo-box {
+  display: flex;
+  flex-direction: column;
+  width: 900px;
+  height: 100vh;
+  text-align: center;
+  border-radius: 10px;
+  align-items: center;
+  font-size: 20px;
+  background: #ffffff;
+}
