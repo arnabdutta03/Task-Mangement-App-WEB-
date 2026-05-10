@@ -4,7 +4,19 @@ const reply = document.querySelector(".reply");
 
 // menu icons
 const handleMenu = (e) => {
+
+    e.stopPropagation();
     const menu = e.target.parentElement.nextElementSibling;
+
+    document.querySelectorAll('.menu.on').forEach((item) => {
+        if (item !== menu) {
+            item.classList.replace('on', 'off');
+            const icon = item.previousElementSibling?.querySelector('img');
+            if (icon) {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    });
 
     const body = document.body;
     if (menu.classList.contains('off')) {
