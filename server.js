@@ -327,19 +327,22 @@ app.put('/edit-todo', auth, async (req, res) => {
 
 
 // Logout request
-app.post('/logout', (req, res) => {
+app.post('/logout', auth, (req, res) => {
 
+    try {
 
-    res.clearCookie("token", {
-        httpOnly: config.cookie.httpOnly,
-        secure: config.cookie.secure,
-        sameSite: config.cookie.sameSite,
-    });
+       
+        res.clearCookie("token", {
+            httpOnly: config.cookie.httpOnly,
+            secure: config.cookie.secure,
+            sameSite: config.cookie.sameSite,
+        });
 
-    return res.status(200).json({
-        success: true,
-        message: "Logged out successfully"
-    });
+        return res.status(200).json({ success: true, message: "Logged out successfully" });
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({ success: false, message: "Internal server error" });
+    }
 });
 
 

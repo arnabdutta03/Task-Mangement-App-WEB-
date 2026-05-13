@@ -1,5 +1,21 @@
-text = document.querySelector(".text");
+
+const text = document.querySelector(".text");
 const reply = document.querySelector(".reply");
+const logoutBox = document.querySelector(".logout-box")
+const mainContent = document.querySelector(".main-content")
+const inp = document.querySelector(".inp");
+
+document.querySelector(".logoutBu").addEventListener('click', () => {
+    logoutBox.classList.remove('off')
+    mainContent.style.filter = 'blur(5px)';
+    mainContent.style.pointerEvents = 'none';
+
+})
+document.querySelector(".t3").addEventListener('click', () => {
+    logoutBox.classList.add('off')
+    mainContent.style.filter = 'blur(0px)';
+    mainContent.style.pointerEvents = 'auto';
+})
 
 
 // menu icons
@@ -33,10 +49,10 @@ const handleMenu = (e) => {
 // Add todo
 const handleAddTodo = async () => {
 
-    const inpText = document.querySelector(".inp").value;
+    const inpText = inp.value;
     const todoBox = document.querySelector(".todo-box");
 
-    document.querySelector(".inp").value = ''
+    inp.value = ''
     try {
 
         const res = await axios.post('http://localhost:3000/add-todo', {
@@ -63,27 +79,32 @@ const handleAddTodo = async () => {
 // delete todo
 const handleDeleteTodo = async (e) => {
 
-    const todoId = e.currentTarget.dataset.id;
+    if (editMode === 'off') {
+        try {
+            const todoId = e.currentTarget.dataset.id;
 
-    try {
-        const res = await axios.delete('http://localhost:3000/delete-todo', {
-            data: {
-                todoId: todoId
-            },
-            withCredentials: true
-        });
+            const res = await axios.delete('http://localhost:3000/delete-todo', {
+                data: {
+                    todoId: todoId
+                },
+                withCredentials: true
+            });
 
-        if (res.data.success) {
-            handleGetTodos()
-            success(res)
-        } else {
-            error(res)
+            if (res.data.success) {
+                handleGetTodos()
+                success(res)
+            } else {
+                error(res)
+            }
+
+        } catch (err) {
+            console.log(err);
+            error(err)
         }
-
-    } catch (err) {
-        console.log(err);
-        error(err)
+    } else {
+        error("Please complete the Edit process");
     }
+
 }
 
 
@@ -102,7 +123,6 @@ const handleGetTodos = async () => {
 
         todoBox.innerHTML = ``
         todos.forEach((todo) => {
-
             const isCompleted = todo.completed;
             todoBox.insertAdjacentHTML('beforeend', `
                 <div class="todo" id="${todo._id.toString()}">
@@ -142,16 +162,17 @@ const handleGetTodos = async () => {
 
 // Edit todo
 let editTodoId = ''
+let editMode = 'off'
 const handleEditTodo = async (e) => {
     try {
         const inpImg = document.querySelector(".img-todo");
-        const inpFeild = document.querySelector(".inp");
+        const inpFeild = inp;
 
         if (inpImg.classList.contains('edit')) {
 
             const inpText = inpFeild.value;
 
-            if (editTodoId || inpText) {
+            if (editTodoId && inpText) {
 
                 const res = await axios.put('http://localhost:3000/edit-todo', {
                     todoId: editTodoId,
@@ -165,6 +186,7 @@ const handleEditTodo = async (e) => {
                     inpImg.src = '../icons/add.png'
                     inpImg.classList.replace('edit', 'add')
                     inpImg.setAttribute('onClick', 'handleAddTodo()')
+                    editMode = 'off'
                 } else {
                     error(res)
                 }
@@ -179,6 +201,7 @@ const handleEditTodo = async (e) => {
             inpFeild.value = e.currentTarget.parentElement.parentElement.children[0].innerHTML;
 
             e.currentTarget.parentElement.parentElement.children[0].innerHTML = '';
+            editMode = 'on'
         }
 
     } catch (err) {
@@ -191,35 +214,69 @@ const handleEditTodo = async (e) => {
 // Done todo
 const handleDoneTodo = async (e) => {
 
-    const TodoId = e.currentTarget.dataset.id;
-    const todoCompleted = e.currentTarget.children[0].classList[1] === 'false' ? true : false;
+    if (editMode === 'off') {
+        try {
 
-    try {
-        const res = await axios.put('http://localhost:3000/done-todo', {
-            todoId: TodoId,
-            todoCompleted: todoCompleted,
-        }, { withCredentials: true })
+            const TodoId = e.currentTarget.dataset.id;
+            const todoCompleted = e.currentTarget.children[0].classList[1] === 'false' ? true : false;
+
+            const res = await axios.put('http://localhost:3000/done-todo', {
+                todoId: TodoId,
+                todoCompleted: todoCompleted,
+            }, { withCredentials: true })
 
 
-        if (res.data.success) {
-            handleGetTodos()
-            success(res)
-        } else {
-            error(res)
+            if (res.data.success) {
+                handleGetTodos()
+                success(res)
+            } else {
+                error(res)
+            }
+
+        } catch (err) {
+            console.log(err);
+            error(err)
         }
+    } else {
+        error("Please complete the Edit process");
+    }
+}
 
-    } catch (err) {
-        console.log(err);
-        error(err)
+
+// logout 
+const logOut = async () => {
+    if (editMode === 'off') {
+        try {
+            const res = await axios.post('http://localhost:3000/logout', {}, { withCredentials: true });
+            logoutBox.classList.add('off')
+            mainContent.style.filter = 'blur(0px)';
+            mainContent.style.pointerEvents = 'auto';
+            if (res.data.success) {
+                success(res)
+                setTimeout(() => {
+                    text.innerHTML = '';
+                    reply.classList.remove('on');
+                    window.location.href = './app.html'
+                }, 2000);
+            } else {
+                error(res)
+            }
+
+        } catch (err) {
+            console.log(err);
+            error(err)
+        }
+    } else {
+        error("Please complete the Edit process");
     }
 }
 
 
 const error = (res) => {
-    console.log(res);
+
     reply.classList.add('on');
     reply.style.background = 'red'
-    text.innerHTML = res.response?.data?.message || "Something went wrong";
+    text.innerHTML = res.response?.data?.message || (typeof res === 'string' ? res : "Something went wrong");
 
     if (res.response?.data?.type === 'AUTH_ERROR') {
         setTimeout(() => {

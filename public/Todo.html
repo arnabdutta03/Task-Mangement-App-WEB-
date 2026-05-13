@@ -10,20 +10,39 @@
     <link rel="stylesheet" href="todo.css">
 </head>
 
-<body>
-    <div class="name-box">
-        <h1 class="app-name">Small <span>tasks.</span> Big <span>wins.</span></h1>
-        <div class="inp-box">
-            <input type="text" class="inp" placeholder="What you wanna do next!" required>
-            <img src="../icons/add.png" class="img-todo add" onclick="handleAddTodo()" alt="add-todo" width="45" height="45">
-        </div>
-        <div class="reply">
-            <p class="text"></p>
-        </div>
-    </div>
-    <div class="todo-box">
+<body class="body">
 
+    <div class="logout-box off">
+        <img src="../icons/logout.png" width="100" alt="logout-image">
+        <p class="t1">Already Leaving?</p>
+        <p class="t2">Are you sure you want to logout?</p>
+        <button type="button" class="log-bu" onclick="logOut()">Yes, Logout</button>
+        <p class="t3">No, I'm Staying</p>
     </div>
+    <div class="main-content">
+        <div class="name-box">
+
+            <img src="../icons/logout.png" class="logoutBu" alt="logout-image">
+
+            <h1 class="app-name">Small <span>tasks.</span> Big <span>wins.</span></h1>
+
+            <div class="inp-box">
+                <input type="text" class="inp" placeholder="What you wanna do next!" required>
+                <img src="../icons/add.png" class="img-todo add" onclick="handleAddTodo()" alt="add-todo" width="45"
+                    height="45">
+            </div>
+
+            <div class="reply">
+                <p class="text"></p>
+            </div>
+
+        </div>
+
+        <div class="todo-box">
+
+        </div>
+    </div>
+
 </body>
 
 </html>
